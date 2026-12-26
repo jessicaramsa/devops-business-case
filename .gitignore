@@ -1,0 +1,9 @@
+# terraform files
+.terraform/
+.terraform*
+
+# editor files
+.vscode/
+
+# OS files
+.DS_STORE
