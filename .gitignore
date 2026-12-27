@@ -1,9 +1,18 @@
-# terraform files
+# Terraform files
 .terraform/
-.terraform*
+*.tfstate
+*.tfstate.*
+*.tfplan*
+*.terraform.lock.hcl
+
+# LocalStack
+localstack_providers_override.tf
 
 # editor files
 .vscode/
 
 # OS files
 .DS_STORE
+
+# environment
+.env

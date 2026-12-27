@@ -1,0 +1,25 @@
+services:
+  # LocalStack
+  localstack:
+    image: ${LOCALSTACK_IMAGE:-localstack/localstack:4.14.0}
+    ports:
+      - "127.0.0.1:4566:4566"
+    environment:
+      LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:4566/_localstack/health"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  # OPA rules verification 
+  policy:
+    image: openpolicyagent/conftest:v0.71.1
+    profiles: [policy]
+    network_mode: none
+    volumes:
+      - ./clara-iac:/project:ro
+    working_dir: /project
+    entrypoint: ["conftest", "test", "--policy", "policy"]
