@@ -33,13 +33,39 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_version: ${{ env.TERRAFORM_VERSION }}
           # The wrapper adds text to stdout, which would corrupt the plan JSON.
           terraform_wrapper: false
-      - run: make up
-      - run: make init
-      - run: make policy REGION=${{ matrix.region }}
-      - if: always()
-        run: make down
+
+      - name: Install lstk
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSLo lstk.tar.gz "https://github.com/localstack/lstk/releases/download/v${LSTK_VERSION}/lstk_${LSTK_VERSION}_linux_amd64.tar.gz"
+          echo "${LSTK_SHA256}  lstk.tar.gz" | sha256sum -c -
+          mkdir lstk && tar -xzf lstk.tar.gz -C lstk
+          echo "${RUNNER_TEMP}/lstk" >> "$GITHUB_PATH"
+
+      - name: Start LocalStack
+        working-directory: .
+        run: docker compose up -d --wait
+
+      - name: Format
+        run: terraform fmt -check -recursive
+
+      - name: Init
+        run: lstk terraform init -input=false
+
+      - name: Validate
+        run: lstk terraform validate
+
+      - name: Plan
+        run: |
+          lstk terraform workspace select -or-create ${{ matrix.region }}
+          lstk terraform plan -input=false -var-file=regions/${{ matrix.region }}.tfvars -out=region.tfplan
+          lstk terraform show -json region.tfplan > region.tfplan.json
+
+      - name: Check IAM policy
+        run: docker compose run --rm policy region.tfplan.json
