@@ -16,11 +16,11 @@ module "eks" {
 
   eks_managed_node_groups = {
     spot_nodes = {
-      desired_capacity = var.eks_desired_capacity
-      max_capacity     = var.eks_max_capacity
-      min_capacity     = var.eks_min_capacity
-      instance_types   = var.eks_instance_types
-      capacity_type    = var.eks_capacity_type
+      desired_size   = var.eks_desired_capacity
+      max_size       = var.eks_max_capacity
+      min_size       = var.eks_min_capacity
+      instance_types = var.eks_instance_types
+      capacity_type  = var.eks_capacity_type
     }
   }
 }
