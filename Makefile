@@ -35,9 +35,9 @@ policy:
 
 # verify Rego syntax, formatting and style
 policy-lint:
-	$(OPA) check --strict policy
-	$(OPA) fmt --diff --fail policy
-	$(REGAL) lint policy
+	$(OPA) check --strict /policy
+	$(OPA) fmt --diff --fail /policy
+	$(REGAL) lint /policy
 
 apply:
 	$(TF) workspace select -or-create $(REGION)
