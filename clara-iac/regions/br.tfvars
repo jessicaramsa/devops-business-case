@@ -10,11 +10,11 @@ vpc_map_public_ip_on_launch = true
 
 # eks
 eks_cluster_name     = "payments-service-br"
-eks_cluster_version  = "1.35"
+eks_cluster_version  = "1.37"
 eks_desired_capacity = 1
 eks_max_capacity     = 2
 eks_min_capacity     = 1
-eks_instance_types   = ["t3.micro"]
+eks_instance_types   = ["t3.small"]
 eks_capacity_type    = "SPOT"
 eks_environment      = "development"
 
