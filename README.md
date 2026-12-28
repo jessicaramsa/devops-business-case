@@ -167,7 +167,7 @@ make down
 
 ### Create resources
 
-Run the following steps once the credentails are setup to create the infrastructure.
+Run the following steps once the credentials are setup to create the infrastructure.
 
 ```sh
 # plan for a specific region
@@ -211,7 +211,7 @@ The permissions that were left out:
 
 The policy is build using Terraform default modules and syntax. This allow us to avoid making mistakes by copy-pasting the JSON format policy, which can bypass errors in the JSON file if we run `terraform validate` command.
 
-The project is currently using [OPA](https://www.openpolicyagent.org/docs/terraform) to verify the policy. The `Makefile` uses `docker-compose.yml` to serve te policy and run the rules in Conftest, also, it saves a plan to verify against the real resources.
+The project is currently using [OPA](https://www.openpolicyagent.org/docs/terraform) to verify the policy. The `Makefile` uses `docker-compose.yml` to serve the policy and run the rules in Conftest, also, it saves a plan to verify against the real resources.
 
 ```sh
 # plans a region and rules the rules in clara-iac/policy/iam.rego
@@ -244,7 +244,7 @@ To avoid this problems we can implement different ways in how the state is store
 
 The desired design for all the components behind the IaC changes should look like the following diagram. This diagram shows how you can stored all the configurations available for the teams in charge of the company products, giving them the freedom to modify on-demand different configurations, such as memory, capacity, instance types, new resources, etc.
 
-A job can runned multiple times in a day to executed a reconciliation process and modify the resources and comparing the desired vs live state of the resources.
+A job can run multiple times in a day to executed a reconciliation process and modify the resources and comparing the desired vs live state of the resources.
 
 ![State diagram](docs/imgs/diagram.png)
 
