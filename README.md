@@ -11,7 +11,7 @@ The infrastructure is provisioned to be reusable, auditable, and modified accord
 - Docker & Docker compose
 - [LocalStack](https://docs.localstack.cloud/aws/getting-started/installation/)
   - Verify all dependencies are installed with [lstk doctor](https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/doctor/)
-- [Terraform >= 1.3.2](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli)
+- [Terraform >= 1.10](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli)
 - [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html)
 
 > Provider versions pinned in `clara-iac/.terraform.lock.hcl`.
@@ -246,9 +246,7 @@ The desired design for all the components behind the IaC changes should look lik
 
 A job can runned multiple times in a day to executed a reconciliation process and modify the resources and comparing the desired vs live state of the resources.
 
-```mermaid
-
-```
+![State diagram](docs/imgs/diagram.png)
 
 ### Infrastructure
 
