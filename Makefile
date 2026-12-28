@@ -1,4 +1,4 @@
-.PHONY: up down init validate plan plan-all-regions policy policy-lint apply destroy
+.PHONY: up down init validate plan plan-all-regions policy policy-lint policy-test apply destroy
 
 REGION ?= mx
 TF := lstk terraform -chdir=clara-iac
@@ -36,6 +36,9 @@ policy:
 policy-lint:
 	$(OPA) check --strict /policy
 	$(OPA) fmt --diff --fail /policy
+
+policy-test:
+	docker compose run --rm --entrypoint conftest policy verify --policy policy
 
 apply:
 	$(TF) workspace select -or-create $(REGION)
