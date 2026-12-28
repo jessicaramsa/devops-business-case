@@ -33,7 +33,7 @@ make init
 # validations on IaC files
 make validate
 
-# verify plan to verify changes in the resources
+# run plan to verify changes in the resources
 make plan REGION=mx
 make plan REGION=br
 
@@ -46,6 +46,8 @@ make policy REGION=br
 # shut down docker
 make down
 ```
+
+> Evidence with the [recording](docs/imgs/verification.mp4) for the verification commands.
 
 ## Apply
 
@@ -181,6 +183,8 @@ make apply REGION=br
 make destroy REGION=mx
 make destroy REGION=br
 ```
+
+> Evidence with the [recording](docs/imgs/infrastructure.mp4) to create the resources.
 
 ## Design decisions
 
