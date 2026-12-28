@@ -149,3 +149,15 @@ trust_sources contains rc.address if {
 	rc.type == "aws_iam_role"
 	rc.change.after.assume_role_policy
 }
+
+deny contains msg if {
+	some address in trust_sources
+	service_accounts := {value |
+		some c in trust_conditions
+		c.address == address
+		some value in c.values
+		startswith(value, "system:serviceaccount:")
+	}
+	count(service_accounts) > 1
+	msg := sprintf("%s: trust policy names more than one service account", [address])
+}

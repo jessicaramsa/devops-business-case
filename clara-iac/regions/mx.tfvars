@@ -14,7 +14,7 @@ eks_cluster_version  = "1.35"
 eks_desired_capacity = 1
 eks_max_capacity     = 2
 eks_min_capacity     = 1
-eks_instance_types   = ["t3.micro"]
+eks_instance_types   = ["t3.small"]
 eks_capacity_type    = "SPOT"
 eks_environment      = "development"
 
