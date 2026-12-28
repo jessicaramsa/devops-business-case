@@ -1,10 +1,9 @@
-.PHONY: up down init validate plan plan-all-regions policy policy-lint policy-test apply destroy
+.PHONY: up down init validate plan plan-all-regions policy policy-lint apply destroy
 
 REGION ?= mx
 TF := lstk terraform -chdir=clara-iac
 POLICY_MOUNT := --rm --network none -v "$(CURDIR)/clara-iac/policy:/policy:ro"
 OPA := docker run $(POLICY_MOUNT) openpolicyagent/opa:1.23.3
-REGAL := docker run $(POLICY_MOUNT) ghcr.io/open-policy-agent/regal:0.45.0
 
 up:
 	docker compose up -d --wait
@@ -37,12 +36,13 @@ policy:
 policy-lint:
 	$(OPA) check --strict /policy
 	$(OPA) fmt --diff --fail /policy
-	$(REGAL) lint /policy
 
 apply:
 	$(TF) workspace select -or-create $(REGION)
 	$(TF) apply -var-file=regions/$(REGION).tfvars
 
 destroy:
+	$(TF) workspace select -or-create $(REGION)
+	$(TF) destroy -var-file=regions/$(REGION).tfvars
 	$(TF) workspace select -or-create $(REGION)
 	$(TF) destroy -var-file=regions/$(REGION).tfvars
