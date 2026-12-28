@@ -279,4 +279,4 @@ It's necessary to mark as required the steps to passed **mx** and **br** to avoi
 
 ## Evidence
 
-The evidence of the full execution for the project requirements is stored in the [docs](docs/iac-evidence.md) folder.
+The evidence of the full execution for the project requirements is stored in the [docs](docs/) folder.
