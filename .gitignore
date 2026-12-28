@@ -1,0 +1,17 @@
+# Terraform files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan*
+
+# LocalStack
+localstack_providers_override.tf
+
+# editor files
+.vscode/
+
+# OS files
+.DS_STORE
+
+# environment
+.env
