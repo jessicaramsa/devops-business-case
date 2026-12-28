@@ -11,7 +11,7 @@ The infrastructure is provisioned to be reusable, auditable, and modified accord
 - Docker & Docker compose
 - [LocalStack](https://docs.localstack.cloud/aws/getting-started/installation/)
   - Verify all dependencies are installed with [lstk doctor](https://docs.localstack.cloud/aws/developer-tools/running-localstack/lstk/doctor/)
-- [Terraform >= 1.3.2](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli)
+- [Terraform >= 1.10](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli)
 - [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-getting-started.html)
 
 > Provider versions pinned in `clara-iac/.terraform.lock.hcl`.
@@ -167,7 +167,7 @@ make down
 
 ### Create resources
 
-Run the following steps once the credentails are setup to create the infrastructure.
+Run the following steps once the credentials are setup to create the infrastructure.
 
 ```sh
 # plan for a specific region
@@ -211,7 +211,7 @@ The permissions that were left out:
 
 The policy is build using Terraform default modules and syntax. This allow us to avoid making mistakes by copy-pasting the JSON format policy, which can bypass errors in the JSON file if we run `terraform validate` command.
 
-The project is currently using [OPA](https://www.openpolicyagent.org/docs/terraform) to verify the policy. The `Makefile` uses `docker-compose.yml` to serve te policy and run the rules in Conftest, also, it saves a plan to verify against the real resources.
+The project is currently using [OPA](https://www.openpolicyagent.org/docs/terraform) to verify the policy. The `Makefile` uses `docker-compose.yml` to serve the policy and run the rules in Conftest, also, it saves a plan to verify against the real resources.
 
 ```sh
 # plans a region and rules the rules in clara-iac/policy/iam.rego
@@ -244,11 +244,9 @@ To avoid this problems we can implement different ways in how the state is store
 
 The desired design for all the components behind the IaC changes should look like the following diagram. This diagram shows how you can stored all the configurations available for the teams in charge of the company products, giving them the freedom to modify on-demand different configurations, such as memory, capacity, instance types, new resources, etc.
 
-A job can runned multiple times in a day to executed a reconciliation process and modify the resources and comparing the desired vs live state of the resources.
+A job can run multiple times in a day to executed a reconciliation process and modify the resources and comparing the desired vs live state of the resources.
 
-```mermaid
-
-```
+![State diagram](docs/imgs/diagram.png)
 
 ### Infrastructure
 
@@ -279,4 +277,4 @@ It's necessary to mark as required the steps to passed **mx** and **br** to avoi
 
 ## Evidence
 
-The evidence of the full execution for the project requirements is stored in the [docs](docs/iac-evidence.md) folder.
+The evidence of the full execution for the project requirements is stored in the [docs](docs/) folder.
